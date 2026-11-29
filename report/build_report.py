@@ -40,6 +40,27 @@ plt.rcParams.update({
 S = T.Session()
 
 
+def eval_summary() -> str:
+    """One deck bullet from the latest full eval run (eval/results/latest.json)."""
+    import json
+    from datetime import datetime
+    p = ROOT / "eval" / "results" / "latest.json"
+    base = ("simple, filtered, time, cohort, ambiguous, unanswerable, data-quality traps and end-to-end questions, "
+            "scored on the number (within a tolerance) and by an LLM judge")
+    if not p.exists():
+        return f"- **Eval:** 21 golden questions: {base}; results in `eval/results.md`"
+    d = json.loads(p.read_text())
+    when = datetime.fromisoformat(d["run_at"]).strftime("%-d %b %Y")
+    agent = "NVIDIA Nemotron via NIM" if d.get("provider") == "nim" else d["model"]
+    short = [f"{c.replace('_', ' ')} ({v['pass']} of {v['n']}, {', '.join(r['id'] for r in d['results'] if r['category'] == c and not r['pass'])})"
+             for c, v in d["by_category"].items() if v["pass"] < v["n"]]
+    gaps = (f"Every category passed in full except {', '.join(short)}" if short else "Every category passed in full")
+    return (f"- **Eval: {d['passed']} of {d['n']} golden questions passed ({d['pass_rate']:.0%})** in the latest full run "
+            f"({when}; agent {agent}, separate LLM judge). {gaps}. Median {d['median_tool_calls']:.0f} tool calls and "
+            f"{d['median_latency_s']:.0f} s per question; one run, and scores vary by a question or two between runs. "
+            f"The set covers {base}; results in `eval/results.md`")
+
+
 def q(sql: str, purpose: str) -> tuple[pd.DataFrame, str]:
     r = T.run_sql(S, sql, purpose)
     if r.get("error"):
@@ -401,9 +422,9 @@ style: |
 
 ## How this was produced
 
-- **Agent:** Claude (Opus 5.5) tool-calling loop over a read-only DuckDB warehouse built with dbt; tools for schema, metric catalog (dbt semantic layer), column profiles, guarded SQL, canned data-quality checks, a revenue bridge, and a hypothesis log. Every number must cite a query ID
+- **Agent:** tool-calling loop (Claude Opus 5.5, or NVIDIA Nemotron via NIM on the live site) over a read-only DuckDB warehouse built with dbt; tools for schema, metric catalog (dbt semantic layer), column profiles, guarded SQL, canned data-quality checks, a revenue bridge, and a hypothesis log. Every number must cite a query ID
 - **This deck:** numbers computed through the agent's own tools ({len(S.log.entries)} logged queries, see `report/evidence.md`); narrative edited by the analyst. Raw agent output: `outputs/investigation_raw.md` (from `python cli.py --gm`)
-- **Eval:** 21 golden questions (simple, filtered, time, cohort, ambiguous, unanswerable, data-quality traps, end-to-end), numeric tolerance + LLM judge; results in `eval/results.md`
+{eval_summary()}
 """
 (OUT / "board_deck.md").write_text(deck)
 

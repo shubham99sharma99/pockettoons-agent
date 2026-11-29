@@ -107,6 +107,6 @@ style: |
 
 ## How this was produced
 
-- **Agent:** Claude (Opus 5.5) tool-calling loop over a read-only DuckDB warehouse built with dbt; tools for schema, metric catalog (dbt semantic layer), column profiles, guarded SQL, canned data-quality checks, a revenue bridge, and a hypothesis log. Every number must cite a query ID
+- **Agent:** tool-calling loop (Claude Opus 5.5, or NVIDIA Nemotron via NIM on the live site) over a read-only DuckDB warehouse built with dbt; tools for schema, metric catalog (dbt semantic layer), column profiles, guarded SQL, canned data-quality checks, a revenue bridge, and a hypothesis log. Every number must cite a query ID
 - **This deck:** numbers computed through the agent's own tools (29 logged queries, see `report/evidence.md`); narrative edited by the analyst. Raw agent output: `outputs/investigation_raw.md` (from `python cli.py --gm`)
-- **Eval:** 21 golden questions (simple, filtered, time, cohort, ambiguous, unanswerable, data-quality traps, end-to-end), numeric tolerance + LLM judge; results in `eval/results.md`
+- **Eval: 20 of 21 golden questions passed (95%)** in the latest full run (27 Nov 2026; agent NVIDIA Nemotron via NIM, separate LLM judge). Every category passed in full except unanswerable (1 of 2, E15). Median 8 tool calls and 42 s per question; one run, and scores vary by a question or two between runs. The set covers simple, filtered, time, cohort, ambiguous, unanswerable, data-quality traps and end-to-end questions, scored on the number (within a tolerance) and by an LLM judge; results in `eval/results.md`
