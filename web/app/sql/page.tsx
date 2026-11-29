@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ask, getJSON, postJSON, Answer, API_URL } from "@/lib/api";
 import Markdown from "../markdown";
+import PageHead from "../page-head";
 
 type Col = { name: string; type: string; description?: string };
 type Table = { table: string; rows: number; description?: string; columns: Col[] };
@@ -119,9 +120,10 @@ export default function SqlPage() {
 
   return (
     <>
-      <h1>SQL check</h1>
-      <p className="muted">Run your own read-only SQL on the same tables the agent uses, then ask the agent the same question and compare.
-        The same guardrails apply: one SELECT, analytics tables only, 200-row cap.</p>
+      <PageHead eyebrow="SQL" title="Check the agent's numbers">
+        Run your own read-only SQL on the same tables the agent uses, then ask the agent the same question and compare.
+        The same guardrails apply: one SELECT, analytics tables only, 200-row cap.
+      </PageHead>
 
       <details className="panel" style={{ marginBottom: 16 }}>
         <summary><b>Tables</b> ({tables.length}) · click one to preview it</summary>

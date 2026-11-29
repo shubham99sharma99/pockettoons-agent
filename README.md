@@ -17,7 +17,7 @@ revenue is flat. Figure out what's happening.").
 | Eval | `eval/questions.yaml` (21 golden questions), `eval/run_eval.py`, results in `eval/results.md` |
 | Write-up (1 page) | `WRITEUP.md` |
 | API (Render) | `api/main.py`, `Dockerfile`, `render.yaml` |
-| Web app (Vercel) | `web/` (Next.js: Ask, Metrics, Eval pages) |
+| Web app (Vercel) | `web/` (Next.js: Home, Ask, Dashboard, Metrics, Schema, SQL, Eval, Audit; dark/light themes; server wake button) |
 
 ## Architecture
 

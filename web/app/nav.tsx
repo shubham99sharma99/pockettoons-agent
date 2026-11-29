@@ -2,8 +2,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const links = [
-  { href: "/", label: "Ask" },
+export const TABS = [
+  { href: "/", label: "Home" },
+  { href: "/ask", label: "Ask" },
   { href: "/dashboard", label: "Dashboard" },
   { href: "/metrics", label: "Metrics" },
   { href: "/schema", label: "Schema" },
@@ -15,9 +16,11 @@ const links = [
 export default function Nav() {
   const path = usePathname();
   return (
-    <nav>
-      {links.map((l) => (
-        <Link key={l.href} href={l.href} className={path === l.href ? "active" : ""}>{l.label}</Link>
+    <nav className="tabs" aria-label="Main">
+      {TABS.map((l) => (
+        <Link key={l.href} href={l.href} className={path === l.href ? "active" : ""} aria-current={path === l.href ? "page" : undefined}>
+          {l.label}
+        </Link>
       ))}
     </nav>
   );

@@ -1,6 +1,7 @@
 "use client";
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { API_URL } from "@/lib/api";
+import PageHead from "../page-head";
 
 type AgentQuery = { tool?: string; sql?: string; purpose?: string; query_id?: string; error?: string; summary?: string };
 type Event = { id: number; ts: number; kind: string; client: string | null; status: string; summary: string;
@@ -82,9 +83,8 @@ export default function AuditPage() {
 
   return (
     <>
-      <h1>Audit log</h1>
-      <p className="muted">Every agent question, SQL query and eval run that reached the API: when, from which client (a salted hash, never the IP),
-        what ran and how it ended. Stored in its own small SQLite file, separate from the analytics database. On the free Render server it starts empty after each redeploy.</p>
+      <PageHead eyebrow="Audit" title="Audit log">Every agent question, SQL query and eval run that reached the API: when, from which client (a salted hash, never the IP),
+        what ran and how it ended. Stored in its own small SQLite file, separate from the analytics database. On the free Render server it starts empty after each redeploy.</PageHead>
 
       {err && <p className="error">{err}</p>}
 

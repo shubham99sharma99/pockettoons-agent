@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { getJSON, postJSON } from "@/lib/api";
+import PageHead from "../page-head";
 
 type Metric = { name: string; label?: string; description?: string; type: string; caveat?: string; sql?: string };
 type Catalog = { metrics: Metric[]; analytical_definitions: Record<string, { description: string }>; segments: Record<string, string>; periods: Record<string, string> };
@@ -26,8 +27,9 @@ export default function MetricsPage() {
 
   return (
     <>
-      <h1>Metrics</h1>
-      <p className="muted">Governed definitions from the dbt semantic layer, plus a monthly snapshot computed live by a read-only query.</p>
+      <PageHead eyebrow="Metrics" title="Metric definitions">
+        Governed definitions from the dbt semantic layer, the same ones the agent reads, plus a monthly snapshot computed live by a read-only query.
+      </PageHead>
       {err && <p className="error">{err}</p>}
       {monthly && (
         <div className="panel wrap">

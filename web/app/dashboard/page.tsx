@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { getJSON } from "@/lib/api";
 import { BarList, LineChart, Spark } from "../charts";
+import PageHead from "../page-head";
 
 type Month = { month: string; mau: number; paying_users: number; new_users: number; payer_rate: number;
   subscription_revenue: number; ppv_revenue: number; refunds: number; gross_revenue: number; net_revenue: number;
@@ -44,8 +45,8 @@ export default function DashboardPage() {
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => { getJSON<Dash>("/dashboard").then(setD).catch((e) => setErr(String(e))); }, []);
 
-  if (err) return <><h1>Dashboard</h1><p className="error">{err}</p></>;
-  if (!d) return <><h1>Dashboard</h1><p className="muted">Loading...</p></>;
+  if (err) return <><PageHead eyebrow="Dashboard" title="Dashboard" /><p className="error">{err}. If the dot in the top bar is red, wake the server first.</p></>;
+  if (!d) return <><PageHead eyebrow="Dashboard" title="Dashboard" /><p className="muted">Loading... (if the server is asleep this can take up to a minute)</p></>;
 
   const m = d.monthly, last = m[m.length - 1], labels = m.map((r) => short(r.month));
   const def = d.definitions;
@@ -54,9 +55,8 @@ export default function DashboardPage() {
 
   return (
     <>
-      <h1>Dashboard</h1>
-      <p className="muted">{monthName(last.month)} compared with the month before. Data runs from {d.daily[0]?.date} to{" "}
-        {d.daily[d.daily.length - 1]?.date}, computed live from the same read-only tables the agent uses. Hover a tile for its definition.</p>
+      <PageHead eyebrow="Dashboard" title={`${monthName(last.month)} at a glance`}>{monthName(last.month)} compared with the month before. Data runs from {d.daily[0]?.date} to{" "}
+        {d.daily[d.daily.length - 1]?.date}, computed live from the same read-only tables the agent uses. Hover a tile for its definition.</PageHead>
 
       <div className="grid" style={{ marginTop: 12 }}>
         <Kpi label="Monthly active users" rows={m} k="mau" fmt={int} def={def.mau} />

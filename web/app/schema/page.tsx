@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { getJSON } from "@/lib/api";
+import PageHead from "../page-head";
 
 type Col = { name: string; type: string; description?: string };
 type Table = { table: string; rows: number; description?: string; columns: Col[] };
@@ -75,9 +76,10 @@ export default function SchemaPage() {
 
   return (
     <>
-      <h1>Schema</h1>
-      <p className="muted">How the tables the agent queries fit together. Lines run from a foreign key to the key it points at:
-        a crow&apos;s foot marks the &quot;many&quot; side, a double bar the &quot;one&quot; side. Click a table to highlight its links.</p>
+      <PageHead eyebrow="Schema" title="How the tables fit together">
+        Lines run from a foreign key to the key it points at: a crow&apos;s foot marks the &quot;many&quot; side, a double bar the
+        &quot;one&quot; side. Click a table to highlight its links and read its columns.
+      </PageHead>
       {err && <p className="error">{err}</p>}
 
       <div className="legend" style={{ marginTop: 10 }}>

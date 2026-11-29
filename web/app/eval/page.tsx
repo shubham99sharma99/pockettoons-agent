@@ -1,7 +1,8 @@
 "use client";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { getJSON } from "@/lib/api";
 import Markdown from "../markdown";
+import PageHead from "../page-head";
 
 type Row = {
   id: string; category: string; question: string; pass: boolean; failure_type: string; headline?: string;
@@ -22,14 +23,17 @@ export default function EvalPage() {
   const [open, setOpen] = useState<string | null>(null);
   useEffect(() => { getJSON<Summary>("/eval/results").then(setS).catch((e) => setErr(String(e))); }, []);
 
-  if (err) return <p className="error">{err}</p>;
-  if (!s) return <p className="muted">Loading...</p>;
-  if (!s.available) return (<><h1>Eval</h1><p className="notice">{s.message}</p></>);
+  const head = <PageHead eyebrow="Eval" title="How well the agent answers">
+    21 golden questions with known answers, scored on the number (within a tolerance) and by an LLM judge on the reasoning. Click a row for the details.
+  </PageHead>;
+  if (err) return <>{head}<p className="error">{err}. If the dot in the top bar is red, wake the server first.</p></>;
+  if (!s) return <>{head}<p className="muted">Loading...</p></>;
+  if (!s.available) return (<>{head}<p className="notice">{s.message}</p></>);
 
   return (
     <>
-      <h1>Eval</h1>
-      <p className="muted">Golden questions scored numerically within a tolerance and by an LLM judge. Run {s.run_at} · agent <code>{s.model}</code> · judge <code>{s.judge_model}</code></p>
+      {head}
+      <p className="muted" style={{ marginTop: -8 }}>Run {s.run_at} · agent <code>{s.model}</code> · judge <code>{s.judge_model}</code></p>
       <div className="grid">
         <div className="panel kpi"><div className="v">{s.passed}/{s.n}</div><div className="l">passed ({Math.round(s.pass_rate * 100)}%)</div></div>
         <div className="panel kpi"><div className="v">{s.median_tool_calls}</div><div className="l">median tool calls</div></div>
@@ -44,20 +48,20 @@ export default function EvalPage() {
           <thead><tr><th>ID</th><th>Category</th><th>Question</th><th>Result</th><th>Failure type</th><th>Tools</th></tr></thead>
           <tbody>
             {s.results.map((r) => (
-              <>
-                <tr key={r.id} onClick={() => setOpen(open === r.id ? null : r.id)} style={{ cursor: "pointer" }}>
+              <Fragment key={r.id}>
+                <tr onClick={() => setOpen(open === r.id ? null : r.id)} style={{ cursor: "pointer" }}>
                   <td>{r.id}</td><td>{r.category}</td><td>{r.question}</td>
                   <td><span className={`pill ${r.pass ? "pass" : "fail"}`}>{r.pass ? "PASS" : "FAIL"}</span></td>
                   <td>{r.failure_type}</td><td>{r.agent.tool_calls}</td>
                 </tr>
                 {open === r.id && (
-                  <tr key={r.id + "-d"}><td colSpan={6}>
+                  <tr><td colSpan={6}>
                     {r.numeric && <p>Expected <b>{r.numeric.truth}</b>; agent gave {JSON.stringify(r.numeric.candidates)}</p>}
                     {r.judge && <p className="muted">Judge ({r.judge.score}/10): {r.judge.rationale}</p>}
                     {r.answer_markdown && <details><summary>Agent answer</summary><Markdown>{r.answer_markdown}</Markdown></details>}
                   </td></tr>
                 )}
-              </>
+              </Fragment>
             ))}
           </tbody>
         </table>
