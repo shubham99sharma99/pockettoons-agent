@@ -180,3 +180,19 @@ pre code { background: none; padding: 0; }
 .finding p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Writeups */
+.section.writeup { margin-top: 40px; scroll-margin-top: 90px; }
+a.chip { text-decoration: none; }
+a.chip:hover { border-color: var(--accent); }
+.qa { padding: 4px 18px; }
+.qa details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+.qa details:last-child { border-bottom: 0; }
+.qa summary { cursor: pointer; font-weight: 600; font-family: var(--font-head); font-size: 15.5px; list-style: none; display: flex; gap: 10px; align-items: baseline; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::before { content: "+"; color: var(--accent-ink); font-weight: 700; width: 12px; flex: none; }
+.qa details[open] > summary::before { content: "−"; }
+.qa .a { color: var(--muted); font-size: 14.5px; line-height: 1.6; padding: 6px 0 0 22px; }
+.qa .a ul { margin: 0; padding-left: 18px; }
+.qa .a li + li { margin-top: 4px; }
+.qa .a b { color: var(--ink); }

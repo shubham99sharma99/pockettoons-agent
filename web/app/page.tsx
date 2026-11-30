@@ -13,6 +13,7 @@ const TOUR = [
   { href: "/sql", icon: IconCode, title: "SQL", text: "Run your own read-only SQL next to the agent, and re-run any query it wrote, to check its numbers yourself." },
   { href: "/eval", icon: IconCheck, title: "Eval", text: "How the agent scores on 21 golden questions, graded on the number and by an LLM judge on the reasoning." },
   { href: "/audit", icon: IconList, title: "Audit", text: "Every question, query and eval run the server has handled, with the SQL behind each answer." },
+  { href: "/writeups", icon: IconFile, title: "Writeups", text: "How the project was built and why: the tech stack, hosting, agent design, evaluation and known limitations." },
 ];
 
 function WakeCard() {

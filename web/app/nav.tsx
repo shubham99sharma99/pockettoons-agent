@@ -11,6 +11,7 @@ export const TABS = [
   { href: "/sql", label: "SQL" },
   { href: "/eval", label: "Eval" },
   { href: "/audit", label: "Audit" },
+  { href: "/writeups", label: "Writeups" },
 ];
 
 export default function Nav() {
