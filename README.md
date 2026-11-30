@@ -17,7 +17,8 @@ revenue is flat. Figure out what's happening.").
 | Eval | `eval/questions.yaml` (21 golden questions), `eval/run_eval.py`, results in `eval/results.md` |
 | Write-up (1 page) | `WRITEUP.md` |
 | API (Render) | `api/main.py`, `Dockerfile`, `render.yaml` |
-| Web app (Vercel) | `web/` (Next.js: Home, Ask, Dashboard, Metrics, Schema, SQL, Eval, Audit; dark/light themes; server wake button) |
+| Web app (Vercel) | `web/` (Next.js: Home, Ask, Dashboard, Metrics, Schema, SQL, Eval, Audit, Writeups; dark/light themes; server wake button). Live at https://pockettoons-agent.vercel.app |
+| Project Q&A | Writeups tab (`web/app/writeups/page.tsx`, live at [/writeups](https://pockettoons-agent.vercel.app/writeups)): tech stack, hosting, agent design, evaluation, analytics and known limitations |
 
 ## Architecture
 
